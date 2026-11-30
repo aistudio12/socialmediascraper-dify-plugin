@@ -2,7 +2,7 @@
 
 Development draft, version 0.1.0. This is an actual Python Dify tool plugin, not a documentation-only listing. Installation and the three offline tools are free under MIT. The optional execution tool uses the customer's separately billed SocialMediaScraper API account and prepaid balance.
 
-**Release gate:** this repository contains development source. The plugin has not been tested in a Dify Cloud or Community Edition application, uploaded to Dify Marketplace, or Marketplace approved. Complete host-runtime tests and verify the minimum compatible Dify version before submitting a package.
+**Validation status:** Dify Cloud accepted a local installation on 2026-11-30. Search, inspect and valid request preview succeeded as individual nodes in a private Workflow; an unsupported YouTube `channelId` parameter was rejected with `request_sent=false`. No API key was configured and no paid API or LLM request was made. Community Edition, a connected multi-node application, paid credential setup and live paid execution remain untested. Marketplace submission and approval are separate; neither is claimed here. No minimum host version has been established from this current Cloud-only observation.
 
 ## Tools and usage
 
@@ -45,7 +45,14 @@ See `PRIVACY.md` and `SECURITY.md`. Offline tools do not call the provider. Opti
 
 ## Validation and publication
 
-Source code includes no real customer key. Offline tests use mocks and deny real network access. Official CLI packaging and Marketplace Toolkit checks are recorded in external preparation reports; those results do not substitute for testing in a Python3.12 plugin runner within Dify Cloud or Community Edition. Before release: set the minimum Dify host version after verifying it, verify the public source contents and contact metadata, complete Dify credential/tool/workflow/error tests, recheck live contract/pricing and run the current online dependency-vulnerability check.
+Source code includes no real customer key. Preparation passed 35 offline tests on Python 3.12.16 with dify-plugin 0.11.1, including actual SDK registration/invocation and mocked network tests. On 2026-11-30, the original 0.1.0 development package was installed through Dify Cloud's Integrations → Install → Local Package flow in a private Sandbox workspace. Four individual workflow-node cases were checked:
+
+- Search with empty query/platform, offset 0, limit 20: returned catalog operations (0.115s, 0 Tokens).
+- Inspect `youtube_profile`: returned its input schema (0.069s, 0 Tokens).
+- Preview `youtube_profile` with `{"channel_id":"UCexample"}`: returned `ok=true`, `request_sent=false` and the generated URL using `channel_id` (0.093s, 0 Tokens).
+- Preview the unsupported `channelId` key: returned `ok=false`, schema error and `request_sent=false` (0.095s, 0 Tokens). Dify marks the transport invocation successful; the JSON result intentionally reports the validation error.
+
+The three offline tool implementations and catalog in the submission candidate are unchanged from that tested package. Documentation/packaging updates do not establish new runtime compatibility. The test workflow remains private and unpublished; these node tests are not a connected application or paid end-to-end test. Community Edition, minimum supported Dify host version, paid credential setup, the execute tool inside Cloud, live provider responses/prices and aggregate multi-worker budget behavior remain unverified. The snapshot is explicitly versioned and is not a live quote. Review current provider documentation and prices before a separately approved paid execution.
 
 The proposed risk disclosure is **Medium** because enabled execution sends user-supplied handles, source URLs or search text to an external data API and may return public personal data. The local catalog reads are confined to bundled resources; there are no user-selected file paths, shell commands or arbitrary-host requests.
 
